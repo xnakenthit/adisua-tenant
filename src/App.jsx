@@ -225,7 +225,7 @@ export default function App() {
                 }`}
               >
                 <Award className="w-3.5 h-3.5" />
-                Tenant ({tenants.length})
+                Daftar Tenant
               </button>
               {isAdmin && (
                 <button
