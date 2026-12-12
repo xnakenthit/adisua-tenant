@@ -77,12 +77,13 @@ export default function App() {
     }
 
     try {
+      const hasProof = Boolean(formData.buktiBayar);
       const newTenant = {
         nama: formData.nama,
         telp: formData.telp,
         brand: formData.brand,
         produk: `${formData.kategori} - ${formData.produk}`,
-        status: 'Belum Bayar',
+        status: hasProof ? 'Sudah Bayar' : 'Belum Bayar',
         bukti_bayar: formData.buktiBayar || '',
         created_at: new Date().toISOString()
       };
@@ -430,7 +431,7 @@ export default function App() {
                 </div>
 
                 <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 text-xs text-amber-200/90 leading-relaxed">
-                  💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong> paling lambat <strong className="text-amber-300">saat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
+                  💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong> atau pembayaran secara <strong className="text-amber-300">CASH / Tunai saat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
                 </div>
 
                 <button
@@ -453,8 +454,8 @@ export default function App() {
               </h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Diutamakan pelaku UMKM dengan produk beragam. <strong className="text-rose-400">Tidak diperkenankan menjual produk kopi.</strong></li>
-                <li><strong className="text-rose-400">Tidak boleh live cooking</strong> di area stand. Produk wajib fashion, kerajinan, accessories, merchandise, makanan/minuman.</li>
-                <li>Wajib menjaga kebersihan, kerapian, dan ketertiban area stand masing-masing hingga acara selesai pukul 22.00 WIB (harap menyediakan trash bag sendiri).</li>
+                <li><strong className="text-rose-400">Tidak boleh live cooking</strong> di area stand. Produk wajib fashion, kerajinan, accessories, merchandise, makanan/minuman siap saji.</li>
+                <li>Wajib menjaga kebersihan, kerapian, dan ketertiban area stand masing-masing hingga acara selesai pukul 22.00 WIB.</li>
               </ul>
             </div>
 
@@ -464,7 +465,7 @@ export default function App() {
               </h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Panitia menyediakan area stand, tenda, dan alas karpet standar.</li>
-                <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (bisa transfer Bank Mandiri <strong className="text-amber-300">paling lambat saat Technical Meeting tgl. 17 Desember 2026</strong>).</li>
+                <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (bisa transfer Bank Mandiri atau <strong className="text-amber-300">CASH saat Technical Meeting tgl. 17 Desember 2026</strong>).</li>
                 <li>No Rekening: <strong className="text-amber-300 font-mono">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong>.</li>
               </ul>
             </div>
@@ -475,7 +476,7 @@ export default function App() {
               </h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Bagi hasil omzet bruto: <strong className="text-emerald-400">90% hak tenant</strong>, <strong className="text-amber-400">10% hak Adiswara Gadjah Mada</strong>.</li>
-                <li>Transaksi melalui kasir panitia (wajib 2 nota: 1 kasir, 1 tenant). Panitia menyerahkan hasil penjualan ke masing-masing tenan pada hari Minggu, 20 Desember 2026. (transfer)</li>
+                <li>Transaksi melalui kasir panitia (wajib 2 nota: 1 kasir, 1 tenant). Penyerahan hasil pada Minggu, 20 Desember 2026.</li>
               </ul>
             </div>
           </div>
