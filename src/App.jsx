@@ -431,7 +431,7 @@ export default function App() {
                 </div>
 
                 <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 text-xs text-amber-200/90 leading-relaxed">
-                  💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada.</strong> Pembayaran paling lambat <strong className="text-amber-300">aat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
+                  💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada.</strong> Pembayaran paling lambat <strong className="text-amber-300">saat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
                 </div>
 
                 <button
