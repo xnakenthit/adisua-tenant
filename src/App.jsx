@@ -16,7 +16,7 @@ export default function App() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
   const [tenants, setTenants] = useState([]);
-  const [activeTab, setActiveTab] = useState('form');
+  const [activeTab, setActiveTab] = useState('form'); // form, info, admin_list, admin_report
   const [fetching, setFetching] = useState(false);
 
   // Admin State
@@ -82,7 +82,7 @@ export default function App() {
         telp: formData.telp,
         brand: formData.brand,
         produk: `${formData.kategori} - ${formData.produk}`,
-        status: 'Belum Bayar', // Belum Bayar / Sudah Bayar / Batal
+        status: 'Belum Bayar',
         bukti_bayar: formData.buktiBayar || '',
         created_at: new Date().toISOString()
       };
@@ -98,7 +98,6 @@ export default function App() {
       fetchTenants();
     } catch (err) {
       console.error('Error inserting:', err);
-      // Fallback local
       const localItem = {
         id: Date.now(),
         nama: formData.nama,
@@ -117,7 +116,6 @@ export default function App() {
     }
   };
 
-  // Admin Actions
   const handleAdminLogin = (e) => {
     e.preventDefault();
     if (adminPassword === 'adisua2026' || adminPassword === 'adminadisua') {
@@ -125,7 +123,7 @@ export default function App() {
       setShowLoginModal(false);
       setAdminPassword('');
       setAdminLoginError('');
-      setActiveTab('list');
+      setActiveTab('admin_list');
     } else {
       setAdminLoginError('Password Admin Salah!');
     }
@@ -160,7 +158,6 @@ export default function App() {
     }
   };
 
-  // Export CSV Report
   const exportCSV = () => {
     const headers = ['No', 'Nama', 'No Telp/WA', 'Brand', 'Produk', 'Status', 'Tanggal Daftar'];
     const rows = tenants.map((t, idx) => [
@@ -176,7 +173,7 @@ export default function App() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', 'rekap_tenant_adisua_2026.csv');
+    link.setAttribute('download', 'rekap_tenant_adiswara_2026.csv');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -200,43 +197,48 @@ export default function App() {
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-center">
             <nav className="flex bg-slate-900 border border-slate-800 p-1 rounded-xl shadow-inner">
-              <button
-                onClick={() => setActiveTab('form')}
-                className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                  activeTab === 'form' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Store className="w-3.5 h-3.5" />
-                Pendaftaran
-              </button>
-              <button
-                onClick={() => setActiveTab('info')}
-                className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                  activeTab === 'info' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Ketentuan
-              </button>
-              <button
-                onClick={() => setActiveTab('list')}
-                className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                  activeTab === 'list' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Award className="w-3.5 h-3.5" />
-                Daftar Tenant
-              </button>
-              {isAdmin && (
-                <button
-                  onClick={() => setActiveTab('report')}
-                  className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                    activeTab === 'report' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-amber-400 hover:text-white'
-                  }`}
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  Report
-                </button>
+              {!isAdmin ? (
+                <>
+                  <button
+                    onClick={() => setActiveTab('form')}
+                    className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                      activeTab === 'form' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <Store className="w-3.5 h-3.5" />
+                    Pendaftaran
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('info')}
+                    className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                      activeTab === 'info' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    Ketentuan
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setActiveTab('admin_list')}
+                    className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                      activeTab === 'admin_list' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-amber-400 hover:text-white'
+                    }`}
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    Daftar Tenant ({tenants.length})
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('admin_report')}
+                    className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                      activeTab === 'admin_report' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-amber-400 hover:text-white'
+                    }`}
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Report & Rekap
+                  </button>
+                </>
               )}
             </nav>
 
@@ -256,7 +258,7 @@ export default function App() {
                 title="Logout Admin"
               >
                 <Unlock className="w-3.5 h-3.5" />
-                Logout
+                Logout Admin
               </button>
             )}
           </div>
@@ -288,12 +290,12 @@ export default function App() {
       </div>
 
       <main className="max-w-3xl mx-auto px-4 relative z-10">
-        {activeTab === 'form' && (
+        {activeTab === 'form' && !isAdmin && (
           <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
               <div>
                 <h3 className="text-lg font-bold text-white">Formulir Pendaftaran Tenant</h3>
-                <p className="text-xs text-slate-400 mt-0.5">Isi data brand Anda dan unggah bukti transfer biaya fasilitas tenda.</p>
+                <p className="text-xs text-slate-400 mt-0.5">Isi data brand Anda dan unggah bukti pembayaran / konfirmasi.</p>
               </div>
               <span className="text-xs px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-medium">
                 Sewa Tenda Rp 90.000
@@ -306,7 +308,7 @@ export default function App() {
                 <div>
                   <h4 className="font-bold text-emerald-200 text-base">Pendaftaran Berhasil Dikirim!</h4>
                   <p className="text-sm text-emerald-300/90 mt-1">
-                    Terima kasih telah mendaftar. Panitia akan memverifikasi bukti bayar dan menghubungi Anda via WhatsApp.
+                    Terima kasih telah mendaftar. Panitia akan memverifikasi data Anda dan menghubungi via WhatsApp.
                   </p>
                   <button 
                     onClick={() => setSuccess(false)}
@@ -405,11 +407,10 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Upload Bukti Bayar */}
                 <div>
                   <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
                     <Upload className="w-4 h-4 text-amber-400" />
-                    Upload Bukti Transfer (Rp 90.000 ke Mandiri 070.000.752.1904)
+                    Upload Bukti Transfer / Konfirmasi Pembayaran
                   </label>
                   <div className="border-2 border-dashed border-slate-800 hover:border-amber-500/50 rounded-2xl p-4 text-center bg-slate-900/50 transition-all cursor-pointer relative">
                     <input
@@ -429,7 +430,7 @@ export default function App() {
                 </div>
 
                 <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 text-xs text-amber-200/90 leading-relaxed">
-                  💡 <strong className="font-bold">Info Rekening:</strong> Transfer biaya fasilitas tenda Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong> paling lambat saat Technical Meeting (Jumat, 17 Des 2026). Dilarang jual kopi & live cooking.
+                  💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong> atau pembayaran secara <strong className="text-amber-300">CASH / Tunai saat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
                 </div>
 
                 <button
@@ -444,7 +445,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'info' && (
+        {activeTab === 'info' && !isAdmin && (
           <div className="space-y-6">
             <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-xl">
               <h3 className="text-base font-bold text-amber-400 mb-3 flex items-center gap-2">
@@ -463,7 +464,7 @@ export default function App() {
               </h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Panitia menyediakan area stand, tenda, dan alas karpet standar.</li>
-                <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (dibayar paling lambat saat Technical Meeting, Jumat 17 Desember 2026).</li>
+                <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (bisa transfer Bank Mandiri atau <strong className="text-amber-300">CASH saat Technical Meeting tgl. 17 Desember 2026</strong>).</li>
                 <li>No Rekening: <strong className="text-amber-300 font-mono">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong>.</li>
               </ul>
             </div>
@@ -480,7 +481,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'list' && (
+        {activeTab === 'admin_list' && isAdmin && (
           <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-xl">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
               <div>
@@ -488,9 +489,7 @@ export default function App() {
                   <Store className="w-5 h-5 text-amber-400" />
                   Daftar Tenant Terdaftar ({tenants.length})
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  {isAdmin ? 'Mode Admin: Anda dapat mengubah status pembayaran, membatalkan, atau menghapus data.' : 'Daftar seluruh brand UMKM yang telah mendaftar.'}
-                </p>
+                <p className="text-xs text-slate-400 mt-0.5">Mode Admin: Kelola status pembayaran, pembatalan, dan hapus data tenant.</p>
               </div>
               <button
                 onClick={fetchTenants}
@@ -533,31 +532,29 @@ export default function App() {
                         )}
                       </div>
 
-                      {isAdmin && (
-                        <div className="flex items-center gap-2 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-slate-800 w-full md:w-auto justify-end">
-                          <button
-                            onClick={() => updateTenantStatus(t.id, 'Sudah Bayar')}
-                            className="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1 transition-all"
-                            title="Tandai Sudah Bayar"
-                          >
-                            <Check className="w-3.5 h-3.5" /> Bayar
-                          </button>
-                          <button
-                            onClick={() => updateTenantStatus(t.id, 'Batal')}
-                            className="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-semibold flex items-center gap-1 transition-all"
-                            title="Tandai Batal"
-                          >
-                            <XCircle className="w-3.5 h-3.5" /> Batal
-                          </button>
-                          <button
-                            onClick={() => deleteTenant(t.id)}
-                            className="px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-1 transition-all"
-                            title="Hapus Tenant"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" /> Hapus
-                          </button>
-                        </div>
-                      )}
+                      <div className="flex items-center gap-2 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-slate-800 w-full md:w-auto justify-end">
+                        <button
+                          onClick={() => updateTenantStatus(t.id, 'Sudah Bayar')}
+                          className="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1 transition-all"
+                          title="Tandai Sudah Bayar"
+                        >
+                          <Check className="w-3.5 h-3.5" /> Bayar
+                        </button>
+                        <button
+                          onClick={() => updateTenantStatus(t.id, 'Batal')}
+                          className="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-semibold flex items-center gap-1 transition-all"
+                          title="Tandai Batal"
+                        >
+                          <XCircle className="w-3.5 h-3.5" /> Batal
+                        </button>
+                        <button
+                          onClick={() => deleteTenant(t.id)}
+                          className="px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-1 transition-all"
+                          title="Hapus Tenant"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> Hapus
+                        </button>
+                      </div>
                     </div>
                   );
                 })}
@@ -566,7 +563,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'report' && isAdmin && (
+        {activeTab === 'admin_report' && isAdmin && (
           <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div>
