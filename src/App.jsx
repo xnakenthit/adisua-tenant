@@ -195,7 +195,7 @@ export default function App() {
             </div>
             <div>
               <span className="text-xs uppercase tracking-widest text-amber-400 font-semibold block">UMKM Registration</span>
-              <h1 className="text-base font-bold text-white tracking-tight">Drama Musikal Adisuara 2026</h1>
+              <h1 className="text-base font-bold text-white tracking-tight">Drama Musikal Adiswara 2026</h1>
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-center">
@@ -272,7 +272,7 @@ export default function App() {
         <h2 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
           Pameran & Bazaar UMKM <br className="hidden sm:inline"/>
           <span className="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">
-            Adisuara Gadjah Mada 2026
+            Adiswara Gadjah Mada 2026
           </span>
         </h2>
         <div className="flex flex-wrap justify-center gap-3 text-xs text-slate-300 mt-4">
@@ -365,7 +365,7 @@ export default function App() {
                   <input
                     type="text"
                     required
-                    placeholder="cth. Batik Adisuara"
+                    placeholder="cth. Batik Adiswara"
                     value={formData.brand}
                     onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                     className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
@@ -429,7 +429,7 @@ export default function App() {
                 </div>
 
                 <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 text-xs text-amber-200/90 leading-relaxed">
-                  💡 <strong className="font-bold">Info Rekening:</strong> Transfer biaya fasilitas tenda Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adisuara Gadjah Mada</strong> paling lambat saat Technical Meeting (Jumat, 17 Des 2026). Dilarang jual kopi & live cooking.
+                  💡 <strong className="font-bold">Info Rekening:</strong> Transfer biaya fasilitas tenda Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong> paling lambat saat Technical Meeting (Jumat, 17 Des 2026). Dilarang jual kopi & live cooking.
                 </div>
 
                 <button
@@ -464,7 +464,7 @@ export default function App() {
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Panitia menyediakan area stand, tenda, dan alas karpet standar.</li>
                 <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (dibayar paling lambat saat Technical Meeting, Jumat 17 Desember 2026).</li>
-                <li>No Rekening: <strong className="text-amber-300 font-mono">Bank Mandiri 070.000.752.1904 a.n. Adisuara Gadjah Mada</strong>.</li>
+                <li>No Rekening: <strong className="text-amber-300 font-mono">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong>.</li>
               </ul>
             </div>
 
@@ -473,7 +473,7 @@ export default function App() {
                 <FileText className="w-5 h-5" /> C. Sistem Bagi Hasil
               </h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
-                <li>Bagi hasil omzet bruto: <strong className="text-emerald-400">90% hak tenant</strong>, <strong className="text-amber-400">10% hak Adisuara Gadjah Mada</strong>.</li>
+                <li>Bagi hasil omzet bruto: <strong className="text-emerald-400">90% hak tenant</strong>, <strong className="text-amber-400">10% hak Adiswara Gadjah Mada</strong>.</li>
                 <li>Transaksi melalui kasir panitia (wajib 2 nota: 1 kasir, 1 tenant). Penyerahan hasil pada Minggu, 20 Desember 2026.</li>
               </ul>
             </div>
@@ -690,7 +690,7 @@ export default function App() {
       )}
 
       <footer className="max-w-4xl mx-auto px-4 mt-16 text-center text-xs text-slate-500 border-t border-slate-900 pt-6">
-        <p>© 2026 Panitia Pertunjukan Drama Musikal Adisuara Gadjah Mada • Joglo GIK UGM</p>
+        <p>© 2026 Panitia Pertunjukan Drama Musikal Adiswara Gadjah Mada • Joglo GIK UGM</p>
       </footer>
     </div>
   );
