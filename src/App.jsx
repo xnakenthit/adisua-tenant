@@ -465,7 +465,7 @@ export default function App() {
               </h3>
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Panitia menyediakan area stand, tenda, dan alas karpet standar.</li>
-                <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (bisa transfer Bank Mandiri atau <strong className="text-amber-300">CASH saat Technical Meeting tgl. 17 Desember 2026</strong>).</li>
+                <li>Biaya sewa fasilitas tenda & karpet: <strong className="text-white">Rp 90.000,-</strong> (bisa transfer Bank Mandiri.<strong className="text-amber-300"> Pembayaran terakhir saat Technical Meeting tgl. 17 Desember 2026</strong>).</li>
                 <li>No Rekening: <strong className="text-amber-300 font-mono">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada</strong>.</li>
               </ul>
             </div>
