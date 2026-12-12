@@ -388,7 +388,7 @@ export default function App() {
                       <option value="Kerajinan">Kerajinan</option>
                       <option value="Accessories">Accessories</option>
                       <option value="Merchandise">Merchandise</option>
-                      <option value="Makanan / Minuman">Makanan / Minuman Siap Saji</option>
+                      <option value="Makanan / Minuman">Makanan / Minuman</option>
                     </select>
                   </div>
                   <div className="md:col-span-2">
