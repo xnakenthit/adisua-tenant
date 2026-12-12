@@ -522,7 +522,7 @@ export default function App() {
                           </span>
                         </div>
                         <p className="text-xs text-slate-400">
-                          Nama: <span className="text-slate-200">{t.nama}</span> • WA: <span className="text-slate-200">{t.telp}</span>
+                          Nama: <span className="text-slate-200">{t.nama}</span> • WA: <a href={`https://wa.me/${t.telp.replace(/^0/, '62').replace(/[^0-9]/g, '')}?text=Halo%20kak%20${encodeURIComponent(t.nama)},%20terkait%20pendaftaran%20Tenant%20UMKM%20Drama%20Musikal%20Adiswara%20Gadjah%20Mada%202026...`} target="_blank" rel="noreferrer" className="text-emerald-400 font-medium hover:underline inline-flex items-center gap-0.5">{t.telp} ↗</a>
                         </p>
                         <p className="text-xs text-amber-300/90">Produk: {t.produk}</p>
                         {t.bukti_bayar && (
