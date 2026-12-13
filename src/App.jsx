@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from './supabaseClient';
-import { Store, Calendar, MapPin, Phone, User, Tag, Package, CheckCircle, AlertTriangle, ShieldCheck, DollarSign, FileText, Sparkles, Award, RefreshCw, Lock, Unlock, Trash2, XCircle, Check, Download, Upload, Eye } from 'lucide-react';
+import { Store, Calendar, MapPin, Phone, User, Tag, Package, CheckCircle, AlertTriangle, ShieldCheck, DollarSign, FileText, Sparkles, Award, RefreshCw, Lock, Unlock, Trash2, XCircle, Check, Download, Upload, Eye, X } from 'lucide-react';
 
 export default function App() {
   const [formData, setFormData] = useState({
@@ -25,9 +25,23 @@ export default function App() {
   const [adminPassword, setAdminPassword] = useState('');
   const [adminLoginError, setAdminLoginError] = useState('');
 
+  // Registration Closed State
+  const [isClosed, setIsClosed] = useState(() => {
+    return localStorage.getItem('adisua_is_closed') === 'true';
+  });
+
+  // Proof Modal State
+  const [selectedProof, setSelectedProof] = useState(null);
+
   useEffect(() => {
     fetchTenants();
   }, []);
+
+  const toggleRegistrationClose = () => {
+    const newState = !isClosed;
+    setIsClosed(newState);
+    localStorage.setItem('adisua_is_closed', newState ? 'true' : 'false');
+  };
 
   const fetchTenants = async () => {
     setFetching(true);
@@ -67,6 +81,10 @@ export default function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isClosed) {
+      setError('Pendaftaran Telah Ditutup, Peserta Sudah Penuh.');
+      return;
+    }
     setLoading(true);
     setError('');
     
@@ -253,14 +271,27 @@ export default function App() {
                 Admin
               </button>
             ) : (
-              <button
-                onClick={() => { setIsAdmin(false); setActiveTab('form'); }}
-                className="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-400 flex items-center gap-1.5"
-                title="Logout Admin"
-              >
-                <Unlock className="w-3.5 h-3.5" />
-                Logout Admin
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={toggleRegistrationClose}
+                  className={`px-3 py-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    isClosed 
+                      ? 'bg-rose-500/20 border-rose-500/50 text-rose-300 hover:bg-rose-500/30' 
+                      : 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/30'
+                  }`}
+                  title="Klik untuk ubah status pendaftaran"
+                >
+                  {isClosed ? '🔴 Pendaftaran Ditutup' : '🟢 Pendaftaran Dibuka'}
+                </button>
+                <button
+                  onClick={() => { setIsAdmin(false); setActiveTab('form'); }}
+                  className="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-400 flex items-center gap-1.5"
+                  title="Logout Admin"
+                >
+                  <Unlock className="w-3.5 h-3.5" />
+                  Logout
+                </button>
+              </div>
             )}
           </div>
         </div>
@@ -292,158 +323,178 @@ export default function App() {
 
       <main className="max-w-3xl mx-auto px-4 relative z-10">
         {activeTab === 'form' && !isAdmin && (
-          <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
-              <div>
-                <h3 className="text-lg font-bold text-white">Formulir Pendaftaran Tenant</h3>
-                <p className="text-xs text-slate-400 mt-0.5">Isi data brand Anda dan unggah bukti pembayaran / konfirmasi.</p>
+          isClosed ? (
+            <div className="bg-slate-950/90 border border-rose-500/30 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-xl text-center space-y-4">
+              <div className="w-16 h-16 rounded-3xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mx-auto">
+                <AlertTriangle className="w-8 h-8" />
               </div>
-              <span className="text-xs px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-medium">
-                Sewa Tenda Rp 90.000
-              </span>
+              <h3 className="text-xl md:text-2xl font-extrabold text-white">Pendaftaran Telah Ditutup</h3>
+              <p className="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+                Terima kasih atas perhatiannya, pendaftaran sudah ditutup karena kuota peserta sudah terpenuhi.
+              </p>
+              <div className="pt-4">
+                <button
+                  onClick={() => setActiveTab('info')}
+                  className="px-6 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-amber-400 hover:text-white transition-all"
+                >
+                  Lihat Ketentuan & Informasi Acara
+                </button>
+              </div>
             </div>
-
-            {success && (
-              <div className="mb-6 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 p-5 rounded-2xl flex items-start gap-4">
-                <CheckCircle className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
+          ) : (
+            <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
                 <div>
-                  <h4 className="font-bold text-emerald-200 text-base">Pendaftaran Berhasil Dikirim!</h4>
-                  <p className="text-sm text-emerald-300/90 mt-1">
-                    Terima kasih telah mendaftar. Panitia akan memverifikasi data Anda dan menghubungi via WhatsApp.
-                  </p>
-                  <button 
-                    onClick={() => setSuccess(false)}
-                    className="mt-3 text-xs bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-xl hover:bg-emerald-400 transition-colors"
-                  >
-                    Daftar Tenant Lainnya
-                  </button>
+                  <h3 className="text-lg font-bold text-white">Formulir Pendaftaran Tenant</h3>
+                  <p className="text-xs text-slate-400 mt-0.5">Isi data brand Anda dan unggah bukti pembayaran / konfirmasi.</p>
                 </div>
+                <span className="text-xs px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-medium">
+                  Sewa Tenda Rp 90.000
+                </span>
               </div>
-            )}
 
-            {error && (
-              <div className="mb-6 bg-rose-500/10 border border-rose-500/30 text-rose-300 p-4 rounded-xl flex items-center gap-3">
-                <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
-                <span className="text-sm">{error}</span>
-              </div>
-            )}
-
-            {!success && (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-amber-400" />
-                    Nama Lengkap (Pemilik / Penanggung Jawab) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="cth. Maria Ulfa"
-                    value={formData.nama}
-                    onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                    <Phone className="w-4 h-4 text-amber-400" />
-                    No Telp / WhatsApp Aktif *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="cth. 081234567890"
-                    value={formData.telp}
-                    onChange={(e) => setFormData({ ...formData, telp: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                    <Tag className="w-4 h-4 text-amber-400" />
-                    Brand / Merk Usaha *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="cth. Batik Adiswara"
-                    value={formData.brand}
-                    onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {success && (
+                <div className="mb-6 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 p-5 rounded-2xl flex items-start gap-4">
+                  <CheckCircle className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2">
-                      Kategori *
-                    </label>
-                    <select
-                      value={formData.kategori}
-                      onChange={(e) => setFormData({ ...formData, kategori: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm"
+                    <h4 className="font-bold text-emerald-200 text-base">Pendaftaran Berhasil Dikirim!</h4>
+                    <p className="text-sm text-emerald-300/90 mt-1">
+                      Terima kasih telah mendaftar. Panitia akan memverifikasi data Anda dan menghubungi via WhatsApp.
+                    </p>
+                    <button 
+                      onClick={() => setSuccess(false)}
+                      className="mt-3 text-xs bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-xl hover:bg-emerald-400 transition-colors"
                     >
-                      <option value="Fashion">Fashion</option>
-                      <option value="Kerajinan">Kerajinan</option>
-                      <option value="Accessories">Accessories</option>
-                      <option value="Merchandise">Merchandise</option>
-                      <option value="Makanan / Minuman">Makanan / Minuman</option>
-                    </select>
+                      Daftar Tenant Lainnya
+                    </button>
                   </div>
-                  <div className="md:col-span-2">
+                </div>
+              )}
+
+              {error && (
+                <div className="mb-6 bg-rose-500/10 border border-rose-500/30 text-rose-300 p-4 rounded-xl flex items-center gap-3">
+                  <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
+                  <span className="text-sm">{error}</span>
+                </div>
+              )}
+
+              {!success && (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div>
                     <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                      <Package className="w-4 h-4 text-amber-400" />
-                      Detail Jenis Produk *
+                      <User className="w-4 h-4 text-amber-400" />
+                      Nama Lengkap (Pemilik / Penanggung Jawab) *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="cth. Keripik Singkong & Brownies Kukus"
-                      value={formData.produk}
-                      onChange={(e) => setFormData({ ...formData, produk: e.target.value })}
+                      placeholder="cth. Maria Ulfa"
+                      value={formData.nama}
+                      onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
                       className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                    <Upload className="w-4 h-4 text-amber-400" />
-                    Upload Bukti Transfer / Konfirmasi Pembayaran
-                  </label>
-                  <div className="border-2 border-dashed border-slate-800 hover:border-amber-500/50 rounded-2xl p-4 text-center bg-slate-900/50 transition-all cursor-pointer relative">
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                      <Phone className="w-4 h-4 text-amber-400" />
+                      No Telp / WhatsApp Aktif *
+                    </label>
                     <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleFileChange}
-                      className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                      type="tel"
+                      required
+                      placeholder="cth. 081234567890"
+                      value={formData.telp}
+                      onChange={(e) => setFormData({ ...formData, telp: e.target.value })}
+                      className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
                     />
-                    <div className="flex flex-col items-center justify-center gap-1">
-                      <Upload className="w-6 h-6 text-amber-400 mb-1" />
-                      <p className="text-xs font-semibold text-slate-300">
-                        {formData.buktiBayarName ? <span className="text-emerald-400 font-bold">File: {formData.buktiBayarName}</span> : 'Klik atau seret file bukti transfer di sini'}
-                      </p>
-                      <p className="text-[10px] text-slate-500">Format JPG, PNG (Maks 2MB)</p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                      <Tag className="w-4 h-4 text-amber-400" />
+                      Brand / Merk Usaha *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="cth. Batik Adiswara"
+                      value={formData.brand}
+                      onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                      className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2">
+                        Kategori *
+                      </label>
+                      <select
+                        value={formData.kategori}
+                        onChange={(e) => setFormData({ ...formData, kategori: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm"
+                      >
+                        <option value="Fashion">Fashion</option>
+                        <option value="Kerajinan">Kerajinan</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Merchandise">Merchandise</option>
+                        <option value="Makanan / Minuman">Makanan / Minuman</option>
+                      </select>
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                        <Package className="w-4 h-4 text-amber-400" />
+                        Detail Jenis Produk *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="cth. Keripik Singkong & Brownies Kukus"
+                        value={formData.produk}
+                        onChange={(e) => setFormData({ ...formData, produk: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm"
+                      />
                     </div>
                   </div>
-                </div>
 
-                <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 text-xs text-amber-200/90 leading-relaxed">
-                  💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada.</strong> Pembayaran paling lambat <strong className="text-amber-300">saat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
-                </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                      <Upload className="w-4 h-4 text-amber-400" />
+                      Upload Bukti Transfer / Konfirmasi Pembayaran
+                    </label>
+                    <div className="border-2 border-dashed border-slate-800 hover:border-amber-500/50 rounded-2xl p-4 text-center bg-slate-900/50 transition-all cursor-pointer relative">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                      />
+                      <div className="flex flex-col items-center justify-center gap-1">
+                        <Upload className="w-6 h-6 text-amber-400 mb-1" />
+                        <p className="text-xs font-semibold text-slate-300">
+                          {formData.buktiBayarName ? <span className="text-emerald-400 font-bold">File: {formData.buktiBayarName}</span> : 'Klik atau seret file bukti transfer di sini'}
+                        </p>
+                        <p className="text-[10px] text-slate-500">Format JPG, PNG (Maks 2MB)</p>
+                      </div>
+                    </div>
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl transition-all shadow-xl shadow-amber-500/20 disabled:opacity-50 flex items-center justify-center gap-2 text-sm"
-                >
-                  {loading ? 'Mengirim Pendaftaran...' : 'Kirim Pendaftaran Tenant'}
-                </button>
-              </form>
-            )}
-          </div>
+                  <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 text-xs text-amber-200/90 leading-relaxed">
+                    💡 <strong className="font-bold">Info Pembayaran:</strong> Transfer Rp 90.000 ke <strong className="text-white">Bank Mandiri 070.000.752.1904 a.n. Adiswara Gadjah Mada.</strong> Pembayaran paling lambat <strong className="text-amber-300">saat Technical Meeting (TM) tgl. 17 Desember 2026</strong>. Dilarang jual kopi & live cooking.
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl transition-all shadow-xl shadow-amber-500/20 disabled:opacity-50 flex items-center justify-center gap-2 text-sm"
+                  >
+                    {loading ? 'Mengirim Pendaftaran...' : 'Kirim Pendaftaran Tenant'}
+                  </button>
+                </form>
+              )}
+            </div>
+          )
         )}
 
         {activeTab === 'info' && !isAdmin && (
@@ -526,10 +577,15 @@ export default function App() {
                           Nama: <span className="text-slate-200">{t.nama}</span> • WA: <a href={`https://wa.me/${t.telp.replace(/^0/, '62').replace(/[^0-9]/g, '')}?text=Halo%20kak%20${encodeURIComponent(t.nama)},%20terkait%20pendaftaran%20Tenant%20UMKM%20Drama%20Musikal%20Adiswara%20Gadjah%20Mada%202026...`} target="_blank" rel="noreferrer" className="text-emerald-400 font-medium hover:underline inline-flex items-center gap-0.5">{t.telp} ↗</a>
                         </p>
                         <p className="text-xs text-amber-300/90">Produk: {t.produk}</p>
-                        {t.bukti_bayar && (
-                          <a href={t.bukti_bayar} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-blue-400 hover:underline mt-1">
+                        {t.bukti_bayar ? (
+                          <button
+                            onClick={() => setSelectedProof(t.bukti_bayar)}
+                            className="inline-flex items-center gap-1 text-[11px] text-blue-400 hover:underline mt-1 bg-blue-500/10 px-2 py-1 rounded border border-blue-500/20"
+                          >
                             <Eye className="w-3.5 h-3.5" /> Lihat Bukti Transfer
-                          </a>
+                          </button>
+                        ) : (
+                          <span className="text-[11px] text-slate-500 italic block mt-1">Tidak ada bukti transfer</span>
                         )}
                       </div>
 
@@ -683,6 +739,33 @@ export default function App() {
                 Masuk Admin
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Proof Preview Modal */}
+      {selectedProof && (
+        <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-lg w-full shadow-2xl relative text-center">
+            <button 
+              onClick={() => setSelectedProof(null)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <h3 className="text-base font-bold text-white mb-4">Bukti Transfer Pembayaran</h3>
+            <div className="bg-slate-950 p-2 rounded-2xl border border-slate-800 max-h-[70vh] overflow-auto flex items-center justify-center">
+              <img src={selectedProof} alt="Bukti Transfer" className="max-w-full rounded-xl object-contain" />
+            </div>
+            <div className="mt-4">
+              <a
+                href={selectedProof}
+                download="bukti_transfer.jpg"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 transition-all"
+              >
+                <Download className="w-4 h-4" /> Download Gambar
+              </a>
+            </div>
           </div>
         </div>
       )}
