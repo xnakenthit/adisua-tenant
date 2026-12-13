@@ -25,7 +25,7 @@ export default function App() {
   const [adminPassword, setAdminPassword] = useState('');
   const [adminLoginError, setAdminLoginError] = useState('');
 
-  // Registration Closed State
+  // Registration Closed State (Global via Supabase)
   const [isClosed, setIsClosed] = useState(() => {
     return localStorage.getItem('adisua_is_closed') === 'true';
   });
@@ -37,10 +37,36 @@ export default function App() {
     fetchTenants();
   }, []);
 
-  const toggleRegistrationClose = () => {
+  const toggleRegistrationClose = async () => {
     const newState = !isClosed;
     setIsClosed(newState);
     localStorage.setItem('adisua_is_closed', newState ? 'true' : 'false');
+
+    try {
+      const { data } = await supabase
+        .from('tenants')
+        .select('*')
+        .eq('brand', '__SETTINGS__');
+
+      if (data && data.length > 0) {
+        await supabase
+          .from('tenants')
+          .update({ produk: newState ? 'CLOSED' : 'OPEN' })
+          .eq('brand', '__SETTINGS__');
+      } else {
+        await supabase
+          .from('tenants')
+          .insert([{
+            nama: 'system',
+            telp: 'system',
+            brand: '__SETTINGS__',
+            produk: newState ? 'CLOSED' : 'OPEN',
+            status: 'SETTINGS'
+          }]);
+      }
+    } catch (err) {
+      console.error('Error updating global close state:', err);
+    }
   };
 
   const fetchTenants = async () => {
@@ -51,7 +77,14 @@ export default function App() {
         .select('*')
         .order('created_at', { ascending: false });
       if (data && !error) {
-        setTenants(data);
+        const settingsRow = data.find(t => t.brand === '__SETTINGS__');
+        if (settingsRow) {
+          const closed = settingsRow.produk === 'CLOSED';
+          setIsClosed(closed);
+          localStorage.setItem('adisua_is_closed', closed ? 'true' : 'false');
+        }
+        const realTenants = data.filter(t => t.brand !== '__SETTINGS__');
+        setTenants(realTenants);
       }
     } catch (err) {
       console.log('Supabase fetch note:', err);
