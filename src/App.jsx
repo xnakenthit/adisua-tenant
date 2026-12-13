@@ -548,7 +548,7 @@ export default function App() {
               <ul className="space-y-2.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
                 <li>Diutamakan pelaku UMKM dengan produk beragam. <strong className="text-rose-400">Tidak diperkenankan menjual produk kopi.</strong></li>
                 <li><strong className="text-rose-400">Tidak boleh live cooking</strong> di area stand. Produk wajib fashion, kerajinan, accessories, merchandise, makanan/minuman siap saji.</li>
-                <li>Wajib menjaga kebersihan, kerapian, dan ketertiban area stand masing-masing hingga acara selesai pukul 22.00 WIB.<b> Peserta menyiapkan sendiri tras bag</b></li>
+                <li>Wajib menjaga kebersihan, kerapian, dan ketertiban area stand masing-masing hingga acara selesai pukul 22.00 WIB.<b> Peserta menyiapkan sendiri trash bag (kantong sampah)</b></li>
               </ul>
             </div>
 
