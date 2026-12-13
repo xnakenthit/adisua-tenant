@@ -269,6 +269,15 @@ export default function App() {
                     <FileText className="w-3.5 h-3.5" />
                     Ketentuan
                   </button>
+                  <button
+                    onClick={() => setActiveTab('public_list')}
+                    className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                      activeTab === 'public_list' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    Daftar Peserta
+                  </button>
                 </>
               ) : (
                 <>
@@ -563,6 +572,47 @@ export default function App() {
                 <li>Transaksi melalui kasir panitia (wajib 2 nota: 1 kasir, 1 tenant). Penyerahan hasil pada Minggu, 20 Desember 2026.</li>
               </ul>
             </div>
+          </div>
+        )}
+
+        {activeTab === 'public_list' && !isAdmin && (
+          <div className="bg-slate-950/90 border border-slate-800/90 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+              <div>
+                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                  <Award className="w-5 h-5 text-amber-400" />
+                  Daftar Peserta Terdaftar ({tenants.filter(t => t.status !== 'Batal').length})
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">Daftar tenant / peserta UMKM yang aktif mendaftar.</p>
+              </div>
+            </div>
+
+            {tenants.filter(t => t.status !== 'Batal').length === 0 ? (
+              <p className="text-xs text-slate-400 text-center py-8">Belum ada peserta terdaftar.</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="pb-3 px-3">No</th>
+                      <th className="pb-3 px-3">Nama Peserta</th>
+                      <th className="pb-3 px-3">Brand</th>
+                      <th className="pb-3 px-3">Produk</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-900 text-slate-300">
+                    {tenants.filter(t => t.status !== 'Batal').map((t, idx) => (
+                      <tr key={t.id || idx} className="hover:bg-slate-900/50">
+                        <td className="py-3 px-3 font-mono">{idx + 1}</td>
+                        <td className="py-3 px-3 font-semibold text-white">{t.nama}</td>
+                        <td className="py-3 px-3 font-semibold text-amber-300">{t.brand}</td>
+                        <td className="py-3 px-3">{t.produk}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
 
